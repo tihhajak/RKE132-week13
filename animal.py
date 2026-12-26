@@ -28,8 +28,13 @@ class Cat(Animal):
     def hiss(self):
         print(f"{self.name}: Hissss!")
 
-    def cat_sees(self):
-    #[your code here]
+    def cat_sees(self, other):
+        super().sees(other)
+
+        if isinstance(other, Dog):
+            self.hiss()
+        else:
+            self.meow()
 
 class Dog(Animal):
     def __init__(self, dog_name):
